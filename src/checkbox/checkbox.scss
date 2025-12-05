@@ -1,0 +1,85 @@
+.neon-checkbox {
+  --checkmark-width: 2px;
+  --border-radius: 8px;
+  // CSS custom properties for colors (default values)
+  --checkbox-default-color: #1fa9b2;
+  --checkbox-disabled-color: #999999;
+  --checkbox-error-color: #ff285a;
+  width: var(--size);
+  height: var(--size);
+  border-width: var(--checkmark-width);
+  border-style: solid;
+  border-radius: var(--border-radius);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  transition: all 0.2s ease-in-out;
+
+  // Checkmark styling using borders
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--size) / 4.8);
+    height: calc(var(--size) / 1.7);
+    border: solid #ffffff;
+    border-width: 0 var(--checkmark-width) var(--checkmark-width) 0;
+    transform: translate(-50%, -60%) rotate(45deg) scale(0);
+    transition: transform 0.2s ease-in-out;
+    opacity: 0;
+  }
+
+  // Color definitions - just add a new color class here with its variables
+  &.blue {
+    --checkbox-default-color: var(--checkbox-default-color);
+  }
+
+  &.error {
+    --checkbox-default-color: var(--checkbox-error-color);
+  }
+
+  // State: Unchecked
+  &.unchecked {
+    border-color: var(--checkbox-default-color);
+    background-color: transparent;
+  }
+
+  // State: Checked
+  &.checked {
+    border-color: #1fa9b2;
+    background-color: #1fa9b2;
+
+    &::after {
+      transform: translate(-50%, -60%) rotate(45deg) scale(1);
+      opacity: 1;
+    }
+  }
+
+  // Disabled state (overrides all other states)
+  &:disabled {
+    border-color: var(--checkbox-disabled-color) !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+    pointer-events: none;
+
+    &.checked {
+      background-color: var(--checkbox-disabled-color) !important;
+    }
+
+    &.unchecked {
+      background-color: transparent !important;
+    }
+  }
+}
+
+// The only size available is large.
+// It can be easily extended to include medium and small sizes.
+.l {
+  --size: 24px;
+}

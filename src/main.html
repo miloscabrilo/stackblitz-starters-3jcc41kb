@@ -1,0 +1,58 @@
+<h1>Template-Driven Forms</h1>
+<section>
+  <h2>Classic Template-driven usage:</h2>
+  <div class="container">
+    <checkbox [disabled]="disabled" [value]="value" [error]="ifNotSelected()" />
+    <button (click)="disabled = true">
+      <div>Disable</div>
+    </button>
+
+    <button (click)="disabled = false">
+      <div>Enable</div>
+    </button>
+
+    <button (click)="toggleValue()">
+      <div>Toggle</div>
+    </button>
+  </div>
+
+  <div>Has error state if the checkbox is unchecked</div>
+
+  <h2>Signal-based two-way binding:</h2>
+
+  <div class="container">
+    <checkbox [(disabled)]="disabledSignal" [(value)]="valueSignal" />
+    <button (click)="disabledSignal.set(true)">
+      <div>Disable</div>
+    </button>
+
+    <button (click)="disabledSignal.set(false)">
+      <div>Enable</div>
+    </button>
+
+    <button (click)="toggleSignal()">
+      <div>Toggle</div>
+    </button>
+  </div>
+
+  <div>No error state - false by default</div>
+</section>
+
+<h1>Reactive Forms - Recommended</h1>
+<section>
+  <h2>Classic Template-driven usage</h2>
+  <div class="container">
+    <checkbox [formControl]="checkboxFormControl" />
+    <button (click)="checkboxFormControl.disable()">
+      <div>Disable</div>
+    </button>
+
+    <button (click)="checkboxFormControl.enable()">
+      <div>Enable</div>
+    </button>
+  </div>
+
+  <div>
+    Has error state - if the checkbox is unselected, but touched or dirty
+  </div>
+</section>

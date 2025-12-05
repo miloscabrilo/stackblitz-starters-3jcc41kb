@@ -1,0 +1,9 @@
+/* Add application styles & imports to this file! */
+.container {
+  display: flex;
+  gap: 16px;
+}
+
+section {
+  padding-left: 48px;
+}
